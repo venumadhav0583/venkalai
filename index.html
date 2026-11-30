@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="VenKal AI by Venu Kalluru: enterprise cloud, self-service platforms and agentic AI for operations.">
+<title>VenKal AI</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, executive and expert, calm authority
+   IDEA a transit map of a body of work: each theme is a line, each paper or article a station
+   PICTURE signature-work stories up front; the metro map of writing anchors the writing section
+   COLOUR fixed dark ground #0a0d12, near-white ink, line colours red, blue, amber, green as quiet accents
+   TYPE Figtree 800 for display, Inter for text
+   LAYOUT positioning statement with a profile card; signature work; point of view; writing; perspectives; career */
+:root{color-scheme:dark;--bg:#0a0d12;--ink:#e9edf2;--mute:#8d97a5;--rule:#1d2430;--soft:#121821;--red:#e5484d;--blue:#4c8dff;--amber:#f2a93b;--green:#2bb57c}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;margin:0;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.brand,.stats b{font-family:Figtree,Inter,sans-serif}
+a{color:inherit}
+a:hover{color:#fff}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);padding-block:12px}
+header.top .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.brand{font-weight:800;font-size:18px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand i{width:22px;height:22px;border-radius:50%;border:5px solid var(--red);display:inline-block}
+.brand span{display:flex;flex-direction:column;line-height:1.1;font-size:20px;letter-spacing:-.01em}
+.brand em{font-style:normal;color:var(--amber)}
+.brand b{font-weight:800;white-space:nowrap}
+.brand small{font:500 12px Inter,sans-serif;color:var(--mute);letter-spacing:0;margin-top:2px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:600;font-size:15px;padding:8px 12px;border-radius:999px}
+nav a:hover{background:var(--soft)}
+h1{font-size:clamp(36px,5.2vw,58px);line-height:1.04;letter-spacing:-.025em;font-weight:800;margin:0 0 20px}
+h2{font-size:clamp(28px,3.2vw,38px);line-height:1.1;letter-spacing:-.02em;font-weight:800;margin:0 0 10px}
+h3{font-size:20px;line-height:1.3;margin:0}
+.lede{font-size:18px;color:var(--mute);max-width:62ch;margin:0}
+.sub{margin-bottom:32px}
+#top{background:radial-gradient(1100px 460px at 10% -10%,#17233d 0%,transparent 70%)}
+.hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero .lede{font-size:19px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--rule)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.primary:hover{color:var(--bg);background:#fff}
+.card{background:var(--soft);border:1px solid var(--rule);border-radius:16px;padding:24px}
+.card .who{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+.mono{width:64px;height:64px;border-radius:50%;border:5px solid var(--blue);display:grid;place-items:center;font:800 22px Figtree,sans-serif;flex:none}
+.who b{display:block;font:800 19px/1.2 Figtree,sans-serif}
+.who span{color:var(--mute);font-size:14px}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tags span{font-size:13px;font-weight:500;padding:5px 11px;border-radius:999px;border:1px solid var(--rule);color:var(--ink);background:var(--bg)}
+.card .orgs{margin-top:18px;padding-top:16px;border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
+.card .orgs b{color:var(--ink);font-weight:600}
+.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.case{background:var(--soft);border:1px solid var(--rule);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+.case::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.case .where{font-size:14px;color:var(--mute);font-weight:500}
+.case p{margin:0;color:var(--mute)}
+.case .out{color:var(--ink);margin-top:auto;padding-top:12px;border-top:1px solid var(--rule)}
+.case.lead{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;padding:32px}
+.case.lead h3{font-size:clamp(24px,2.6vw,30px);letter-spacing:-.02em}
+.flow{display:grid;gap:10px}
+.flow div{display:flex;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;font-size:15px}
+.flow i{width:10px;height:10px;border-radius:50%;background:var(--amber);flex:none}
+.flow div.gate{border-color:var(--amber)}
+.flow div.gate i{background:none;border:2px solid var(--amber)}
+.pov{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1.5px solid var(--ink)}
+.pov article{padding:24px 28px 26px 0;border-bottom:1px solid var(--rule)}
+.pov article:nth-child(even){padding-left:28px;padding-right:0;border-left:1px solid var(--rule)}
+.pov h3{font-size:22px;letter-spacing:-.01em;margin-bottom:8px}
+.pov p{margin:0;color:var(--mute)}
+.pov a.ref{display:inline-block;margin-top:10px;font-size:14px;font-weight:600;color:var(--ink)}
+.fig{position:relative;height:280px;margin:8px 0 6px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:Figtree,sans-serif}
+.station{cursor:pointer}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin:12px 0 28px;font-size:14px;color:var(--mute)}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend i{width:22px;height:6px;border-radius:3px;display:inline-block}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{font:500 14px Inter,sans-serif;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);padding:9px 14px;border-radius:999px;cursor:pointer;min-height:40px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.list{border-top:1.5px solid var(--ink)}
+.item{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:18px;padding:18px 0;border-bottom:1px solid var(--rule);align-items:start}
+.item .when{font-weight:600;color:var(--mute);font-size:15px;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.item .when i{width:12px;height:12px;border-radius:50%;border:3px solid;flex:none}
+.item p{margin:4px 0 0;color:var(--mute);max-width:70ch}
+.item h3 a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .2s}
+.item h3 a:hover{background-size:100% 1px}
+.item .tags{margin-top:8px}
+.item .tags span{background:none;border:0;padding:0;color:var(--mute)}
+.kind{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--soft);white-space:nowrap}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+.empty{padding:28px 0;color:var(--mute)}
+.room{background:var(--soft)}
+.room .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
+.themes{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.themes span{border:1.5px solid var(--c);border-radius:999px;padding:7px 14px;font-weight:600;font-size:15px}
+.contrib{display:grid;gap:14px}
+.contrib div{background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:16px 18px}
+.contrib b{display:block;font:600 17px Figtree,sans-serif;margin-bottom:2px}
+.contrib span{color:var(--mute);font-size:15px}
+.career{border-top:1.5px solid var(--ink)}
+.career div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.career b{color:var(--mute);font-weight:600;white-space:nowrap}
+.career span{color:var(--mute)}
+.career strong{display:block;color:var(--ink);font:600 18px/1.3 Figtree,sans-serif}
+footer{border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){.hero,.room .wrap,.case.lead{grid-template-columns:1fr}.work{grid-template-columns:1fr}}
+@media(max-width:700px){.pov{grid-template-columns:1fr}.pov article,.pov article:nth-child(even){padding:22px 0;border-left:0}.fig{height:240px}}
+@media(max-width:600px){.item{grid-template-columns:1fr;gap:6px}.item .kind{justify-self:start}nav a{padding:6px 9px;font-size:14px}.career div{grid-template-columns:1fr;gap:2px}.case,.case.lead{padding:22px}}
+</style>
+
+<header class="top band"><div class="wrap">
+  <a class="brand" href="#top"><i></i><span><b>VenKal <em>AI</em></b><small>by Venu Kalluru</small></span></a>
+  <nav><a href="#work">Work</a><a href="#pov">Point of view</a><a href="#writing">Writing</a><a href="#room">Perspectives</a><a href="#career">Journey</a></nav>
+</div></header>
+
+<section class="band" id="top"><div class="wrap hero">
+  <div>
+    <h1>Infrastructure that serves itself, and AI that runs it</h1>
+    <p class="lede">Venu Kalluru is an enterprise cloud and AI architect. For more than two decades he has turned slow, ticket-driven infrastructure into self-service platforms for banks and global enterprises, and now designs agentic AI that operates them safely. He publishes research and convenes technology leaders on multi-cloud architecture, Zero Trust, infrastructure as code and AI for operations.</p>
+    <div class="cta"><a class="btn primary" href="#work">See the work</a><a class="btn" href="#writing">Read the research</a><a class="btn" href="https://www.linkedin.com/in/venukalluru/">LinkedIn</a></div>
+  </div>
+  <aside class="card">
+    <div class="who"><div class="mono" aria-hidden="true">VK</div><div><b>Venumadhav (Venu) Kalluru</b><span>Director, AI, Cloud Architecture and Engineering, Candescent</span></div></div>
+    <div class="tags"><span>Agentic AI for operations</span><span>Multi-cloud architecture</span><span>Self-service platforms</span><span>Zero Trust</span><span>Infrastructure as code</span><span>FinOps</span></div>
+    <div class="orgs"><b>Built for</b> Candescent, Royal Bank of Canada, SunTrust and Truist, BHP Billiton, Accenture clients, Cognizant, IBM</div>
+  </aside>
+</div></section>
+
+<section class="band" id="work"><div class="wrap">
+  <h2>Signature work</h2>
+  <p class="lede sub">Platforms he conceived and led, and what changed for the organizations that run on them.</p>
+  <div class="work">
+    <article class="case lead" style="--c:var(--amber)">
+      <div>
+        <span class="where">Candescent, 2025 to now</span>
+        <h3>Luminous AI: an operations team that reasons</h3>
+        <p style="margin-top:10px">A modular agentic-AI ecosystem for enterprise operations. Specialised agents draw on application context, telemetry, network intelligence and cost data, use retrieval to ground their reasoning, and propose a change. Nothing runs until a person approves it, and every step is logged.</p>
+        <p class="out">The shift: from dashboards and tickets to governed, explainable automation that an operations leader can trust.</p>
+      </div>
+      <div class="flow" aria-label="How Luminous AI works">
+        <div><i></i>Signals: telemetry, network, application, cost</div>
+        <div><i></i>Agents reason with retrieved context</div>
+        <div><i></i>A proposed change, with its evidence</div>
+        <div class="gate"><i></i>Human approval</div>
+        <div><i></i>Automated, audited execution</div>
+      </div>
+    </article>
+    <article class="case" style="--c:var(--red)">
+      <span class="where">Candescent</span>
+      <h3>A multi-cloud foundation, built from zero</h3>
+      <p>When Candescent separated from NCR Voyix, he helped stand up its own AWS, Azure and Google Cloud foundations, then codified them as 14 reusable architecture patterns for connectivity, private services, security and financial-institution integration.</p>
+      <p class="out">Teams now start from proven designs instead of reinventing them.</p>
+    </article>
+    <article class="case" style="--c:var(--green)">
+      <span class="where">SunTrust and Truist Bank</span>
+      <h3>Sunsite: infrastructure as a self-service product</h3>
+      <p>A fully automated, catalog-driven platform for the whole infrastructure lifecycle, wired into more than 18 shared-services systems so that records, approvals, financial sign-off, operations onboarding and day-2 operations happen without hand-offs.</p>
+      <p class="out">Delivering a system went from 45 days to minutes, across about 18,000 virtual machines.</p>
+    </article>
+    <article class="case" style="--c:var(--green)">
+      <span class="where">BHP Billiton</span>
+      <h3>Pet Cloud: the same model for a global resources company</h3>
+      <p>A self-service lifecycle platform for about 6,000 virtual machines that also tracks what is no longer used, surfacing stale resources and the licensing exposure they carry.</p>
+      <p class="out">Capacity and licences follow real demand, not old requests.</p>
+    </article>
+    <article class="case" style="--c:var(--blue)">
+      <span class="where">Accenture to Candescent</span>
+      <h3>Cost as an architecture decision</h3>
+      <p>Rightsizing that cut overprovisioning from about 1,400% to 300%, technology assessments that found $800K in licensing savings and a $440M Oracle exposure for a client, and architecture leadership for a FinOps programme that reported $10.3M in in-year cloud savings.</p>
+      <p class="out">Savings that come from design choices, not one-off cuts.</p>
+    </article>
+  </div>
+</div></section>
+
+<section class="band" id="pov"><div class="wrap">
+  <h2>Point of view</h2>
+  <p class="lede sub">Four ideas that run through his platforms and his research.</p>
+  <div class="pov">
+    <article><h3>Infrastructure should be a product, not a ticket queue</h3><p>If a team waits weeks for a server, the problem is the operating model, not the hardware. Catalogs, code and integrated approvals turn infrastructure into something people consume on demand.</p><a class="ref" href="https://doi.org/10.22541/au.176236358.85778824/v1">Related: Declarative Automation of DevOps Workflows</a></article>
+    <article><h3>AI should operate systems, with a human holding the pen</h3><p>Agents are good at correlating signals and proposing fixes. Accountability stays with people, so approval, evidence and audit are designed in from the start.</p><a class="ref" href="https://doi.org/10.1145/3811242.3827541">Related: Sovereign by Design (ACM)</a></article>
+    <article><h3>Zero Trust belongs in the platform, not the checklist</h3><p>Across many clouds, access decisions have to be continuous and adaptive. Building enforcement into the platform makes the secure path the default path.</p><a class="ref" href="https://doi.org/10.1109/bigdatasecurity69476.2026.00031">Related: AI-Driven Zero-Trust Access Enforcement (IEEE)</a></article>
+    <article><h3>Cost is an architecture decision</h3><p>Overprovisioning, idle resources and licence sprawl are designed in, so they have to be designed out. Lifecycle management and FinOps belong in the architecture review, not the budget review.</p><a class="ref" href="https://doi.org/10.22541/au.175649112.20052731/v1">Related: Internal Developer Platforms</a></article>
+  </div>
+</div></section>
+
+<section class="band" id="writing"><div class="wrap">
+  <div class="head">
+    <div><h2>Research and writing</h2><p class="lede">Papers, preprints and articles, newest first. Titles link to the full text.</p></div>
+    <div class="chips" id="kinds"></div>
+  </div>
+  <div class="fig" id="map" aria-label="Map of papers and articles by year and theme"></div>
+  <div class="legend" id="legend"></div>
+  <div class="chips" id="topicChips" style="margin-bottom:16px"></div>
+  <div class="list" id="list"></div>
+  <p class="note">Papers come from Venu's ORCID and Crossref records; articles are from LinkedIn.</p>
+</div></section>
+
+<section class="band room" id="room"><div class="wrap">
+  <div>
+    <h2>Perspectives: closed-group discussions</h2>
+    <p class="lede">Invitation-only conversations between C-suite and senior technology leaders on the decisions that shape enterprise technology. Each session starts from a real problem and ends with a short public summary of what was learned.</p>
+    <div class="themes">
+      <span style="--c:var(--amber)">AI</span><span style="--c:var(--red)">Cloud</span><span style="--c:var(--blue)">Security</span><span style="--c:var(--green)">Operations</span><span style="--c:var(--amber)">Solution engineering</span><span style="--c:var(--red)">Infrastructure as code</span>
+    </div>
+  </div>
+  <div class="contrib">
+    <div><b>Research</b><span>Publications through ACM, IEEE and Springer venues, with preprints on AI, multi-cloud, Zero Trust and intelligent operations</span></div>
+    <div><b>Judging</b><span>Evaluator for technology awards, engineering innovation and robotics competitions</span></div>
+    <div><b>Closed-group sessions</b><span>By invitation. Next session to be announced</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="career"><div class="wrap">
+  <h2>The journey</h2>
+  <p class="lede" style="max-width:75ch;color:var(--ink)">Venu started on the operations floor as a level-one engineer, keeping production systems running and learning first-hand how infrastructure really fails. That grounding shaped everything that followed. He moved into building and virtualizing data centres, then into architecting private and hybrid clouds, then into designing the self-service platforms and multi-cloud foundations that whole enterprises run on. Today, as an enterprise architect, he brings that same operator's instinct to agentic AI. Along the way he has built deep expertise in financial services and fintech, from global banks to digital-banking platforms, alongside energy and natural resources, education and global consulting, serving clients across the US, Europe and Asia-Pacific.</p>
+  <p class="note" style="margin-top:20px">Education: Bachelor of Engineering; MBA in IT Operations; coursework in Blockchain and AI for Product Leaders.</p>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>© 2026 VenKal AI · Venu Kalluru · venkalai.com</span>
+  <span><a href="https://www.linkedin.com/in/venukalluru/">LinkedIn</a> · <a href="https://orcid.org/0009-0006-8250-9899">ORCID</a> · <a href="https://github.com/venumadhav0583">GitHub</a></span>
+</div></footer>
+
+<script>
+{
+const T={
+  cloud:{name:'Cloud platforms and DevOps',c:'var(--red)'},
+  ai:{name:'Agentic AI for operations',c:'var(--amber)'},
+  perf:{name:'Zero Trust and security',c:'var(--blue)'},
+  lead:{name:'Operations and resilience',c:'var(--green)'}
+};
+const W0=[
+  {y:2026,m:'Nov',k:'Article',t:'lead',title:'Five Outages, Zero Cyberattacks: The Simple Maintenance Changes That Would Have Prevented Most of Them',d:'LinkedIn article. A look at a month of major outages, none caused by attackers, and the routine operational changes that would have stopped most of them.',u:'https://www.linkedin.com/pulse/five-outages-zero-cyberattacks-simple-maintenance-changes-kalluru-wosse/'},
+  {y:2026,m:'Nov',k:'Article',t:'perf',title:'Black October: Broccoli2Shell, PHP2Shell and AI-Powered Phishing. What Actually Happened, and How to Defend',d:'LinkedIn article. A breakdown of the October 2026 wave of vulnerabilities and attacks, with practical defences.',u:'https://www.linkedin.com/pulse/black-october-broccoli2shell-php2shell-ai-powered-phishing-kalluru-4deae/'},
+  {y:2026,m:'Jul',k:'Paper',t:'ai',title:'Sovereign by Design: A Service Architecture for Accountable Small-Language-Model Deployment in Citizen-Facing Government Services',d:'Conference paper, ACM SIGCAS/SIGCHI Conference on Computing and Sustainable Societies (COMPASS 2026).',u:'https://doi.org/10.1145/3811242.3827541'},
+  {y:2026,m:'May',k:'Paper',t:'perf',title:'AI-Driven Zero-Trust Access Enforcement in Poly-Cloud Ecosystems',d:'Conference paper, 2026 IEEE 12th Conference on Big Data Security on Cloud (BigDataSecurity).',u:'https://doi.org/10.1109/bigdatasecurity69476.2026.00031'},
+  {y:2025,m:'Nov',k:'Paper',t:'cloud',title:'Declarative Automation of DevOps Workflows through Infrastructure as Code',d:'Preprint on Authorea.',u:'https://doi.org/10.22541/au.176236358.85778824/v1'},
+  {y:2025,m:'Sep',k:'Paper',t:'perf',title:'Adaptive Fuzzing for Enhanced Cloud-Native Application Security',d:'Preprint on Authorea.',u:'https://doi.org/10.22541/au.175683847.71613723/v1'},
+  {y:2025,m:'Aug',k:'Paper',t:'cloud',title:'Accelerating Microservice Delivery: A Framework for Enterprise-Grade Internal Developer Platforms',d:'Preprint on Authorea.',u:'https://doi.org/10.22541/au.175649112.20052731/v1'},
+  {y:2025,m:'Aug',k:'Paper',t:'perf',title:'Adaptive Access Enforcement in Poly-Cloud Ecosystems: A Zero-Trust Paradigm',d:'Preprint on Authorea.',u:'https://doi.org/10.22541/au.175494281.12204817/v1'},
+  {y:2025,m:'Mar',k:'Article',t:'ai',title:'Generative AI and Its Role in Healthcare Advancements',d:'LinkedIn article. How generative models are changing diagnostics, imaging, drug discovery and personalised care.',u:'https://www.linkedin.com/pulse/generative-ai-its-role-healthcare-advancements-venu-kalluru-x1q6e/'},
+  {y:2025,m:'Mar',k:'Article',t:'ai',title:'Harnessing AI for Smarter Governance: A Roadmap to Efficiency and Inclusivity',d:'LinkedIn article. Using small AI models to make government services faster, multilingual and inclusive.',u:'https://www.linkedin.com/pulse/harnessing-ai-smarter-governance-roadmap-efficiency-venu-kalluru-tdjde/'}
+];
+const st={kind:'All',topic:'all'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+$('legend').innerHTML=Object.values(T).map(t=>`<span><i style="background:${t.c}"></i>${t.name}</span>`).join('')+'<span>Filled stop = paper, ring = article</span>';
+$('kinds').innerHTML=['All','Paper','Article'].map(k=>`<button data-k="${k}" aria-pressed="${k===st.kind}">${k==='All'?'Everything':k+'s'}</button>`).join('');
+$('topicChips').innerHTML=`<button data-t="all" aria-pressed="true">All themes</button>`+Object.entries(T).map(([k,t])=>`<button data-t="${k}" aria-pressed="false">${t.name}</button>`).join('');
+
+function render(){
+  const rows=W0.filter(w=>(st.kind==='All'||w.k===st.kind)&&(st.topic==='all'||w.t===st.topic));
+  $('list').innerHTML=rows.length?rows.map(w=>`<article class="item"><div class="when"><i style="border-color:${T[w.t].c};background:${w.k==='Paper'?T[w.t].c:'transparent'}"></i>${esc(w.m)} ${w.y}</div><div><h3>${w.u?`<a href="${esc(w.u)}">${esc(w.title)}</a>`:esc(w.title)}</h3><p>${esc(w.d)}</p><div class="tags"><span>${T[w.t].name}</span>${w.s?'<span>· Sample</span>':''}</div></div><span class="kind">${esc(w.k)}</span></article>`).join(''):'<div class="empty">Nothing here yet for this filter.</div>';
+  document.querySelectorAll('#kinds button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===st.kind));
+  document.querySelectorAll('#topicChips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===st.topic));
+}
+$('kinds').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.kind=b.dataset.k;render()}});
+$('topicChips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.topic=b.dataset.t;render()}});
+
+const s=$('map');
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight,narrow=W<560;
+  const years=[...new Set(W0.map(w=>w.y))].sort();
+  const L=narrow?24:60,R=narrow?24:60,top=34,bot=40;
+  const x=y=>L+(years.indexOf(y)+.5)*(W-L-R)/years.length;
+  const keys=Object.keys(T),lane=(H-top-bot)/(keys.length-1);
+  const ly=k=>top+keys.indexOf(k)*lane;
+  let out='';
+  years.forEach(y=>{out+=`<line x1="${x(y)}" x2="${x(y)}" y1="${top-16}" y2="${H-bot+6}" stroke="var(--rule)"/><text x="${x(y)}" y="${H-12}" text-anchor="middle" font-size="14" font-weight="600" fill="var(--mute)">${y}</text>`});
+  keys.forEach(k=>{
+    const pts=W0.filter(w=>w.t===k).sort((a,b)=>a.y-b.y);
+    const yy=ly(k),x0=L-10,x1=W-R+10;
+    out+=`<path d="M${x0} ${yy} H${x1}" stroke="${T[k].c}" stroke-width="${narrow?7:10}" stroke-linecap="round" fill="none"/>`;
+    if(!narrow)out+=`<text x="${x0}" y="${yy-14}" font-size="14" font-weight="600" fill="var(--ink)">${T[k].name}</text>`;
+    pts.forEach((w,i)=>{
+      const off=pts.filter((p,j)=>j<i&&p.y===w.y).length*18;
+      out+=`<g class="station" data-t="${k}"><title>${esc(w.title)} (${w.k}, ${w.y})</title><circle cx="${x(w.y)+off}" cy="${yy}" r="${narrow?7:9}" fill="${w.k==='Paper'?'var(--ink)':'var(--bg)'}" stroke="var(--ink)" stroke-width="3.5"/></g>`;
+    });
+  });
+  s.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img">${out}</svg>`;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+s.addEventListener('click',e=>{const g=e.target.closest('.station');if(g){st.topic=g.dataset.t;st.kind='All';render();$('list').scrollIntoView({behavior:'smooth'})}});
+render();
+}
+</script>
