@@ -125,12 +125,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .latest .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
 .btn.sm{min-height:40px;padding:0 16px;font-size:14px}
 .feed{border-top:1.5px solid var(--ink)}
+.feed.mini{border-top:0;margin-top:6px}.feed.mini div{grid-template-columns:76px minmax(0,1fr);gap:12px;padding:8px 0;font-size:14px}.feed.mini time{font-size:13px}.feed.mini a{color:var(--ink)}
 .feed div{display:grid;grid-template-columns:110px 96px minmax(0,1fr);gap:18px;padding:14px 0;border-bottom:1px solid var(--rule);align-items:baseline}
 .feed time{color:var(--mute);font-weight:600;font-size:15px;white-space:nowrap}
 .feed em{font-style:normal;font-size:13px;font-weight:600;color:var(--c);white-space:nowrap}
 .feed a{text-decoration:none}.feed a:hover{text-decoration:underline}
 .papers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .paper{background:var(--soft);border:1px solid var(--rule);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px;border-top:4px solid var(--c)}
+.work.three{grid-template-columns:repeat(3,minmax(0,1fr))}.case .out a{color:var(--mute);font-size:14px;font-weight:600;margin-left:4px}
+@media(max-width:1000px){.work.three{grid-template-columns:1fr}}
 .paper .venue{font-size:13px;font-weight:600;color:var(--mute)}
 .paper h3{font-size:19px;letter-spacing:-.01em}
 .paper p{margin:0;color:var(--mute);font-size:15px}
@@ -163,7 +166,7 @@ h3.sec{font-size:22px;margin:44px 0 18px;letter-spacing:-.01em}
 
 <header class="top band"><div class="wrap">
   <a class="brand" href="#top"><i></i><span><b>VenKal <em>AI</em></b><small>by Venu Kalluru</small></span></a>
-  <nav><a href="#papers">Papers</a><a href="#writing">Writing</a><a href="#discuss">Discussions</a><a href="#updates">Updates</a><a href="#about">About me</a></nav>
+  <nav><a href="#papers">Papers</a><a href="#writing">Writing</a><a href="#discuss">Discussions</a><a href="#about">About me</a></nav>
 </div></header>
 
 <section class="band" id="top"><div class="wrap hero">
@@ -176,30 +179,13 @@ h3.sec{font-size:22px;margin:44px 0 18px;letter-spacing:-.01em}
 </div></section>
 
 <section class="band" id="papers"><div class="wrap">
-  <div class="head"><div><h2>Papers, in five minutes</h2><p class="lede">Each paper has a short slide presentation with the problem, the approach and what was found, plus a link to the full text.</p></div></div>
+  <div class="head"><div><h2>Papers, in five minutes</h2><p class="lede">A short slide presentation for each paper: the problem, the approach and what was found, with a link to the full text.</p></div></div>
   <div class="papers" id="paperGrid"></div>
-</div></section>
-
-<section class="band" id="updates"><div class="wrap">
-  <h2>Updates</h2>
-  <p class="lede sub">New papers, articles and talks, newest first.</p>
-  <div class="feed" id="feed"></div>
-</div></section>
-
-<section class="band" id="pov"><div class="wrap">
-  <h2>Point of view</h2>
-  <p class="lede sub">Four ideas that run through the research. Each one is open for debate.</p>
-  <div class="pov">
-    <article><h3>Infrastructure should be a product, not a ticket queue</h3><p>If a team waits weeks for a server, the problem is the operating model, not the hardware. Catalogs, code and integrated approvals turn infrastructure into something people consume on demand.</p><a class="ref" href="decks/declarative-devops-iac.html">Related: Declarative Automation of DevOps Workflows</a></article>
-    <article><h3>AI should operate systems, with a human holding the pen</h3><p>Agents are good at correlating signals and proposing fixes. Accountability stays with people, so approval, evidence and audit are designed in from the start.</p><a class="ref" href="decks/sovereign-by-design.html">Related: Sovereign by Design (ACM)</a></article>
-    <article><h3>Zero Trust belongs in the platform, not the checklist</h3><p>Across many clouds, access decisions have to be continuous and adaptive. Building enforcement into the platform makes the secure path the default path.</p><a class="ref" href="decks/ai-zero-trust-poly-cloud.html">Related: AI-Driven Zero-Trust Access Enforcement (IEEE)</a></article>
-    <article><h3>Cost is an architecture decision</h3><p>Overprovisioning, idle resources and licence sprawl are designed in, so they have to be designed out. Lifecycle management and FinOps belong in the architecture review, not the budget review.</p><a class="ref" href="decks/internal-developer-platforms.html">Related: Internal Developer Platforms</a></article>
-  </div>
 </div></section>
 
 <section class="band" id="writing"><div class="wrap">
   <div class="head">
-    <div><h2>All research and writing</h2><p class="lede">Papers, preprints and articles, newest first. Titles link to the full text.</p></div>
+    <div><h2>Articles and full archive</h2><p class="lede">LinkedIn articles by default. Switch to Papers or Everything for the full archive.</p></div>
     <div class="chips" id="kinds"></div>
   </div>
   <div class="fig" id="map" aria-label="Map of papers and articles by year and theme"></div>
@@ -237,14 +223,15 @@ h3.sec{font-size:22px;margin:44px 0 18px;letter-spacing:-.01em}
     </aside>
   </div>
 
-  <h3 class="sec">Selected work</h3>
-  <div class="work">
+  <h3 class="sec">Principles in practice</h3>
+  <p class="lede sub">What I believe about enterprise technology, and the work where each belief was tested.</p>
+  <div class="work three">
     <article class="case lead" style="--c:var(--amber)">
       <div>
-        <span class="where">Current work</span>
+        <span class="where">Principle · AI should operate systems, with a person holding the pen</span>
         <h3>Agentic AI for operations: a team that reasons</h3>
-        <p style="margin-top:10px">A modular agentic-AI ecosystem for enterprise operations. Specialised agents draw on application context, telemetry, network intelligence and cost data, use retrieval to ground their reasoning, and propose a change. Nothing runs until a person approves it, and every step is logged.</p>
-        <p class="out">The shift: from dashboards and tickets to governed, explainable automation that an operations leader can trust.</p>
+        <p style="margin-top:10px">My current work is a modular agentic-AI ecosystem for enterprise operations. Specialised agents draw on application context, telemetry, network intelligence and cost data, use retrieval to ground their reasoning, and propose a change. Nothing runs until a person approves it, and every step is logged.</p>
+        <p class="out">From dashboards and tickets to governed, explainable automation. <a href="decks/sovereign-by-design.html">Related research: Sovereign by Design</a></p>
       </div>
       <div class="flow" aria-label="How the agentic operations platform works">
         <div><i></i>Signals: telemetry, network, application, cost</div>
@@ -254,29 +241,23 @@ h3.sec{font-size:22px;margin:44px 0 18px;letter-spacing:-.01em}
         <div><i></i>Automated, audited execution</div>
       </div>
     </article>
-    <article class="case" style="--c:var(--red)">
-      <span class="where">Digital-banking platform</span>
-      <h3>A multi-cloud foundation, built from zero</h3>
-      <p>When a digital-banking company separated from its parent, I helped stand up its own AWS, Azure and Google Cloud foundations, then codified them as 14 reusable architecture patterns for connectivity, private services, security and financial-institution integration.</p>
-      <p class="out">Teams now start from proven designs instead of reinventing them.</p>
-    </article>
     <article class="case" style="--c:var(--green)">
-      <span class="where">A large US bank</span>
-      <h3>Infrastructure as a self-service product</h3>
-      <p>A fully automated, catalog-driven platform for the whole infrastructure lifecycle, wired into more than 18 shared-services systems so that records, approvals, financial sign-off, operations onboarding and day-2 operations happen without hand-offs.</p>
-      <p class="out">Delivering a system went from 45 days to minutes, across about 18,000 virtual machines.</p>
-    </article>
-    <article class="case" style="--c:var(--green)">
-      <span class="where">A global resources company</span>
-      <h3>Self-service lifecycle for a global resources company</h3>
-      <p>A self-service lifecycle platform for about 6,000 virtual machines that also tracks what is no longer used, surfacing stale resources and the licensing exposure they carry.</p>
-      <p class="out">Capacity and licences follow real demand, not old requests.</p>
+      <span class="where">Principle · Infrastructure should be a product, not a ticket queue</span>
+      <h3>Self-service infrastructure, at enterprise scale</h3>
+      <p>Catalog-driven platforms that run the whole infrastructure lifecycle: one for a large US bank, wired into more than 18 shared-services systems across about 18,000 virtual machines, and one for a global resources company across about 6,000, which also surfaces stale resources and their licensing exposure.</p>
+      <p class="out">Delivering a system went from 45 days to minutes. <a href="decks/declarative-devops-iac.html">Related research: IaC for DevOps</a></p>
     </article>
     <article class="case" style="--c:var(--blue)">
-      <span class="where">Across consulting, banking and fintech</span>
-      <h3>Cost as an architecture decision</h3>
+      <span class="where">Principle · Zero Trust belongs in the platform, not the checklist</span>
+      <h3>A multi-cloud foundation, built from zero</h3>
+      <p>When a digital-banking company separated from its parent, I helped stand up its own AWS, Azure and Google Cloud foundations, then codified them as 14 reusable architecture patterns for connectivity, private services, security and financial-institution integration.</p>
+      <p class="out">The secure design is the default starting point. <a href="decks/ai-zero-trust-poly-cloud.html">Related research: Zero Trust Across Clouds</a></p>
+    </article>
+    <article class="case" style="--c:var(--red)">
+      <span class="where">Principle · Cost is an architecture decision</span>
+      <h3>Savings designed in, not cut later</h3>
       <p>Rightsizing that cut overprovisioning from about 1,400% to 300%, technology assessments that found $800K in licensing savings and a $440M Oracle exposure for a client, and architecture leadership for a FinOps programme that reported $10.3M in in-year cloud savings.</p>
-      <p class="out">Savings that come from design choices, not one-off cuts.</p>
+      <p class="out">Overprovisioning and licence sprawl belong in the architecture review, not the budget review.</p>
     </article>
   </div>
 </div></section>
@@ -302,12 +283,12 @@ const W0=[
   {y:2025,m:'Nov',k:'Paper',t:'cloud',title:'Declarative Automation of DevOps Workflows through Infrastructure as Code',d:'Preprint on Authorea.',u:'https://doi.org/10.22541/au.176236358.85778824/v1',p:'declarative-devops-iac',sum:"Using Infrastructure as Code to automate DevOps pipelines, break down silos and make CI/CD more reliable."},
   {y:2025,m:'Sep',k:'Paper',t:'perf',title:'Adaptive Fuzzing for Enhanced Cloud-Native Application Security',d:'Preprint on Authorea.',u:'https://doi.org/10.22541/au.175683847.71613723/v1',p:'adaptive-fuzzing-cloud-native',sum:"A greybox fuzzer for Go cloud services that finds more bugs by measuring coverage finely and choosing seeds adaptively."},
   {y:2025,m:'Aug',k:'Paper',t:'cloud',title:'Accelerating Microservice Delivery: A Framework for Enterprise-Grade Internal Developer Platforms',d:'Preprint on Authorea.',u:'https://doi.org/10.22541/au.175649112.20052731/v1',p:'internal-developer-platforms',sum:"A framework for Internal Developer Platforms that tame microservice complexity, covering integration, governance and adoption."},
-  {y:2025,m:'Aug',k:'Paper',t:'perf',title:'Adaptive Access Enforcement in Poly-Cloud Ecosystems: A Zero-Trust Paradigm',d:'Preprint on Authorea.',u:'https://doi.org/10.22541/au.175494281.12204817/v1',p:'adaptive-access-zero-trust',sum:"Zero-Trust principles for multi-cloud workloads: identity, least privilege, micro-segmentation and continuous vigilance."},
+  {y:2025,m:'Aug',k:'Paper',t:'perf',title:'Adaptive Access Enforcement in Poly-Cloud Ecosystems: A Zero-Trust Paradigm',d:'Preprint on Authorea.',u:'https://doi.org/10.22541/au.175494281.12204817/v1',merged:1,p:'ai-zero-trust-poly-cloud',sum:"Zero-Trust principles for multi-cloud workloads: identity, least privilege, micro-segmentation and continuous vigilance."},
   {y:2025,m:'Mar',k:'Article',t:'ai',title:'Generative AI and Its Role in Healthcare Advancements',d:'LinkedIn article. How generative models are changing diagnostics, imaging, drug discovery and personalised care.',u:'https://www.linkedin.com/pulse/generative-ai-its-role-healthcare-advancements-venu-kalluru-x1q6e/'},
   {y:2025,m:'Mar',k:'Article',t:'ai',title:'Harnessing AI for Smarter Governance: A Roadmap to Efficiency and Inclusivity',d:'LinkedIn article. Using small AI models to make government services faster, multilingual and inclusive.',u:'https://www.linkedin.com/pulse/harnessing-ai-smarter-governance-roadmap-efficiency-venu-kalluru-tdjde/'}
 ];
 const U=[
-  {d:'Dec 2026',k:'Site',t:'lead',x:'Five-minute presentations added for six papers',u:'#papers'},
+  {d:'Dec 2026',k:'Site',t:'lead',x:'Short presentations added for every paper',u:'#papers'},
   {d:'Nov 2026',k:'Article',t:'lead',x:'Five Outages, Zero Cyberattacks: the simple maintenance changes that would have prevented most of them',u:'https://www.linkedin.com/pulse/five-outages-zero-cyberattacks-simple-maintenance-changes-kalluru-wosse/'},
   {d:'Nov 2026',k:'Article',t:'perf',x:'Black October: what actually happened, and how to defend',u:'https://www.linkedin.com/pulse/black-october-broccoli2shell-php2shell-ai-powered-phishing-kalluru-4deae/'},
   {d:'Jul 2026',k:'Paper',t:'ai',x:'Sovereign by Design published in the ACM COMPASS 2026 proceedings',u:'decks/sovereign-by-design.html'},
@@ -315,22 +296,21 @@ const U=[
 ];
 const Q=[
   {t:'ai',q:'Should AI agents be allowed to change production systems without a person approving each step?',r:'sovereign-by-design',rt:'Sovereign by Design'},
-  {t:'perf',q:'What does Zero Trust really look like when one application spans several clouds?',r:'ai-zero-trust-poly-cloud',rt:'AI-Driven Zero-Trust Access Enforcement'},
+  {t:'perf',q:'What does Zero Trust really look like when one application spans several clouds?',r:'ai-zero-trust-poly-cloud',rt:'Zero Trust Across Clouds'},
   {t:'lead',q:'Most outages come from routine changes, not attackers. What maintenance discipline actually prevents them?',ru:'https://www.linkedin.com/pulse/five-outages-zero-cyberattacks-simple-maintenance-changes-kalluru-wosse/',rt:'Five Outages, Zero Cyberattacks'},
   {t:'cloud',q:'Is infrastructure as code enough, or do enterprises need full internal developer platforms?',r:'internal-developer-platforms',rt:'Internal Developer Platforms'}
 ];
 const LI='https://www.linkedin.com/in/venukalluru/';
-const st={kind:'All',topic:'all'};
+const st={kind:'Article',topic:'all'};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const deck=w=>'decks/'+w.p+'.html';
-const papers=W0.filter(w=>w.p);
-const top=W0[0],tp=papers[0];
+const papers=W0.filter(w=>w.p&&!w.merged);
+const top=W0[0];
 $('latest').innerHTML=`<span class="lab">Latest</span><h3><a href="${esc(top.u)}">${esc(top.title)}</a></h3><p>${esc(top.d)}</p><div class="row"><a class="btn sm primary" href="${esc(top.u)}">Read it</a></div>`+
-  `<div class="orgs" style="margin-top:10px"><span class="lab" style="color:var(--blue)">Newest presentation</span><h3 style="font-size:18px;margin-top:6px"><a href="${deck(tp)}">${esc(tp.title.split(':')[0])}</a></h3><p>${esc(tp.sum)}</p><div class="row"><a class="btn sm" href="${deck(tp)}">View slides</a></div></div>`;
-$('paperGrid').innerHTML=papers.map(w=>`<article class="paper" style="--c:${T[w.t].c}"><span class="venue">${w.k==='Paper'&&!/Preprint/.test(w.d)?'Peer-reviewed · ':'Preprint · '}${esc(w.m)} ${w.y}</span><h3>${esc(w.title)}</h3><p>${esc(w.sum)}</p><div class="row"><a class="btn sm primary" href="${deck(w)}">View presentation</a><a class="btn sm" href="${esc(w.u)}">Full paper</a></div></article>`).join('');
-$('feed').innerHTML=U.map(u=>`<div><time>${esc(u.d)}</time><em style="--c:${T[u.t].c}">${esc(u.k)}</em><a href="${esc(u.u)}">${esc(u.x)}</a></div>`).join('');
+  `<div class="orgs" style="margin-top:10px"><span class="lab" style="color:var(--blue)">Recent updates</span><div class="feed mini">${U.filter(u=>u.u!==top.u).slice(0,4).map(u=>`<div><time>${esc(u.d)}</time><a href="${esc(u.u)}">${esc(u.x)}</a></div>`).join('')}</div></div>`;
+$('paperGrid').innerHTML=papers.map((w,i)=>`<article class="paper${i===0?' feat':''}" style="--c:${T[w.t].c}"><span class="venue">${w.k==='Paper'&&!/Preprint/.test(w.d)?'Peer-reviewed · ':'Preprint · '}${esc(w.m)} ${w.y}</span><h3>${esc(w.title)}</h3><p>${esc(w.sum)}</p>${w.p==='ai-zero-trust-poly-cloud'?'<p style="font-size:13px">Also covers the 2025 preprint, <a href="https://doi.org/10.22541/au.175494281.12204817/v1">Adaptive Access Enforcement in Poly-Cloud Ecosystems</a>.</p>':''}<div class="row"><a class="btn sm primary" href="${deck(w)}">View presentation</a><a class="btn sm" href="${esc(w.u)}">Full paper</a></div></article>`).join('');
 $('qs').innerHTML=Q.map(q=>`<article class="q" style="--c:${T[q.t].c}"><small>${T[q.t].name}</small><b>${esc(q.q)}</b><div class="row"><a href="${LI}">Request an invite →</a><a class="rel" href="${esc(q.r?'decks/'+q.r+'.html':q.ru)}">Background: ${esc(q.rt)}</a></div></article>`).join('');
 $('legend').innerHTML=Object.values(T).map(t=>`<span><i style="background:${t.c}"></i>${t.name}</span>`).join('')+'<span>Filled stop = paper, ring = article</span>';
 $('kinds').innerHTML=['All','Paper','Article'].map(k=>`<button data-k="${k}" aria-pressed="${k===st.kind}">${k==='All'?'Everything':k+'s'}</button>`).join('');
