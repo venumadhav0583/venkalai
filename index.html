@@ -185,7 +185,7 @@ h3.sec{font-size:22px;margin:44px 0 18px;letter-spacing:-.01em}
 
 <section class="band" id="writing"><div class="wrap">
   <div class="head">
-    <div><h2>Articles and full archive</h2><p class="lede">LinkedIn articles by default. Switch to Papers or Everything for the full archive.</p></div>
+    <div><h2>Full archive</h2><p class="lede">Every paper, preprint and article, newest first. Use the buttons to show only papers or only articles.</p></div>
     <div class="chips" id="kinds"></div>
   </div>
   <div class="fig" id="map" aria-label="Map of papers and articles by year and theme"></div>
@@ -278,8 +278,11 @@ const T={
 const W0=[
   {y:2026,m:'Nov',k:'Article',t:'lead',title:'Five Outages, Zero Cyberattacks: The Simple Maintenance Changes That Would Have Prevented Most of Them',d:'LinkedIn article. A look at a month of major outages, none caused by attackers, and the routine operational changes that would have stopped most of them.',u:'https://www.linkedin.com/pulse/five-outages-zero-cyberattacks-simple-maintenance-changes-kalluru-wosse/'},
   {y:2026,m:'Nov',k:'Article',t:'perf',title:'Black October: Broccoli2Shell, PHP2Shell and AI-Powered Phishing. What Actually Happened, and How to Defend',d:'LinkedIn article. A breakdown of the October 2026 wave of vulnerabilities and attacks, with practical defences.',u:'https://www.linkedin.com/pulse/black-october-broccoli2shell-php2shell-ai-powered-phishing-kalluru-4deae/'},
-  {y:2026,m:'Jul',k:'Paper',t:'ai',title:'Sovereign by Design: A Service Architecture for Accountable Small-Language-Model Deployment in Citizen-Facing Government Services',d:'Conference paper, ACM SIGCAS/SIGCHI Conference on Computing and Sustainable Societies (COMPASS 2026).',u:'https://doi.org/10.1145/3811242.3827541',p:'sovereign-by-design',sum:"Why citizen services need small, agency-controlled language models, and a three-layer architecture that keeps every answer traceable and open to challenge."},
+  {y:2026,m:'',k:'Paper',t:'ai',feat:1,title:'Enterprise AI Systems with MCP-Swarm: A Rotational Multi-Agent Framework for Persistent Memory, Consensus Reasoning, and Intelligent Document Understanding',d:'Conference paper, 10th Conference on Information and Communication Technology (CICT 2026). Code, data and logs are public.',u:'https://github.com/venumadhav0583/mcp-swarm',p:'mcp-swarm',lab:'Conference paper · CICT 2026',full:'Code and data',sum:"A gateway, a model council and gated memory for enterprise AI agents, tested openly: small-model councils lost to the best single model, while gated memory answered every stored-fact question at 5% of the tokens of full history."},
+  {y:2026,m:'',k:'Paper',t:'cloud',title:'Governance-Aware Cloud Computing for Enterprise AI Systems: A Serverless Control Plane and Containerized Data Plane Architecture',d:'Conference paper, 19th IEEE/ACM International Conference on Utility and Cloud Computing (UCC 2026).',u:'',soon:1,p:'',lab:'Conference paper · UCC 2026',sum:"An architecture for running enterprise AI under governance, pairing a serverless control plane with a containerized data plane."},
+  {y:2026,m:'Jul',k:'Paper',t:'ai',feat:1,title:'Sovereign by Design: A Service Architecture for Accountable Small-Language-Model Deployment in Citizen-Facing Government Services',d:'Conference paper, ACM SIGCAS/SIGCHI Conference on Computing and Sustainable Societies (COMPASS 2026).',u:'https://doi.org/10.1145/3811242.3827541',p:'sovereign-by-design',sum:"Why citizen services need small, agency-controlled language models, and a three-layer architecture that keeps every answer traceable and open to challenge."},
   {y:2026,m:'May',k:'Paper',t:'perf',title:'AI-Driven Zero-Trust Access Enforcement in Poly-Cloud Ecosystems',d:'Conference paper, 2026 IEEE 12th Conference on Big Data Security on Cloud (BigDataSecurity).',u:'https://doi.org/10.1109/bigdatasecurity69476.2026.00031',p:'ai-zero-trust-poly-cloud',sum:"A single control plane across AWS and Azure that uses machine-learning risk scoring to stop lateral movement, at only a modest latency cost."},
+  {y:2026,m:'Mar',k:'Paper',t:'perf',merged:1,p:'ai-zero-trust-poly-cloud',title:'AI-Driven Zero-Trust Access Enforcement in Poly-Cloud Ecosystems (preprint version)',d:'Preprint on Authorea. An earlier version of the IEEE BigDataSecurity 2026 paper.',u:'https://doi.org/10.22541/au.177368961.18745050/v1'},
   {y:2025,m:'Nov',k:'Paper',t:'cloud',title:'Declarative Automation of DevOps Workflows through Infrastructure as Code',d:'Preprint on Authorea.',u:'https://doi.org/10.22541/au.176236358.85778824/v1',p:'declarative-devops-iac',sum:"Using Infrastructure as Code to automate DevOps pipelines, break down silos and make CI/CD more reliable."},
   {y:2025,m:'Sep',k:'Paper',t:'perf',title:'Adaptive Fuzzing for Enhanced Cloud-Native Application Security',d:'Preprint on Authorea.',u:'https://doi.org/10.22541/au.175683847.71613723/v1',p:'adaptive-fuzzing-cloud-native',sum:"A greybox fuzzer for Go cloud services that finds more bugs by measuring coverage finely and choosing seeds adaptively."},
   {y:2025,m:'Aug',k:'Paper',t:'cloud',title:'Accelerating Microservice Delivery: A Framework for Enterprise-Grade Internal Developer Platforms',d:'Preprint on Authorea.',u:'https://doi.org/10.22541/au.175649112.20052731/v1',p:'internal-developer-platforms',sum:"A framework for Internal Developer Platforms that tame microservice complexity, covering integration, governance and adoption."},
@@ -288,7 +291,9 @@ const W0=[
   {y:2025,m:'Mar',k:'Article',t:'ai',title:'Harnessing AI for Smarter Governance: A Roadmap to Efficiency and Inclusivity',d:'LinkedIn article. Using small AI models to make government services faster, multilingual and inclusive.',u:'https://www.linkedin.com/pulse/harnessing-ai-smarter-governance-roadmap-efficiency-venu-kalluru-tdjde/'}
 ];
 const U=[
-  {d:'Dec 2026',k:'Site',t:'lead',x:'Short presentations added for every paper',u:'#papers'},
+  {d:'Dec 2026',k:'Paper',t:'ai',x:'MCP-Swarm (CICT 2026) added, with a presentation',u:'decks/mcp-swarm.html'},
+  {d:'Dec 2026',k:'Paper',t:'cloud',x:'Governance-Aware Cloud Computing for Enterprise AI (UCC 2026) added',u:'#papers'},
+  {d:'Dec 2026',k:'Site',t:'lead',x:'Short presentations added for the papers',u:'#papers'},
   {d:'Nov 2026',k:'Article',t:'lead',x:'Five Outages, Zero Cyberattacks: the simple maintenance changes that would have prevented most of them',u:'https://www.linkedin.com/pulse/five-outages-zero-cyberattacks-simple-maintenance-changes-kalluru-wosse/'},
   {d:'Nov 2026',k:'Article',t:'perf',x:'Black October: what actually happened, and how to defend',u:'https://www.linkedin.com/pulse/black-october-broccoli2shell-php2shell-ai-powered-phishing-kalluru-4deae/'},
   {d:'Jul 2026',k:'Paper',t:'ai',x:'Sovereign by Design published in the ACM COMPASS 2026 proceedings',u:'decks/sovereign-by-design.html'},
@@ -301,16 +306,16 @@ const Q=[
   {t:'cloud',q:'Is infrastructure as code enough, or do enterprises need full internal developer platforms?',r:'internal-developer-platforms',rt:'Internal Developer Platforms'}
 ];
 const LI='https://www.linkedin.com/in/venukalluru/';
-const st={kind:'Article',topic:'all'};
+const st={kind:'All',topic:'all'};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const deck=w=>'decks/'+w.p+'.html';
-const papers=W0.filter(w=>w.p&&!w.merged);
+const papers=W0.filter(w=>w.k==='Paper'&&!w.merged);
 const top=W0[0];
 $('latest').innerHTML=`<span class="lab">Latest</span><h3><a href="${esc(top.u)}">${esc(top.title)}</a></h3><p>${esc(top.d)}</p><div class="row"><a class="btn sm primary" href="${esc(top.u)}">Read it</a></div>`+
   `<div class="orgs" style="margin-top:10px"><span class="lab" style="color:var(--blue)">Recent updates</span><div class="feed mini">${U.filter(u=>u.u!==top.u).slice(0,4).map(u=>`<div><time>${esc(u.d)}</time><a href="${esc(u.u)}">${esc(u.x)}</a></div>`).join('')}</div></div>`;
-$('paperGrid').innerHTML=papers.map((w,i)=>`<article class="paper${i===0?' feat':''}" style="--c:${T[w.t].c}"><span class="venue">${w.k==='Paper'&&!/Preprint/.test(w.d)?'Peer-reviewed · ':'Preprint · '}${esc(w.m)} ${w.y}</span><h3>${esc(w.title)}</h3><p>${esc(w.sum)}</p>${w.p==='ai-zero-trust-poly-cloud'?'<p style="font-size:13px">Also covers the 2025 preprint, <a href="https://doi.org/10.22541/au.175494281.12204817/v1">Adaptive Access Enforcement in Poly-Cloud Ecosystems</a>.</p>':''}<div class="row"><a class="btn sm primary" href="${deck(w)}">View presentation</a><a class="btn sm" href="${esc(w.u)}">Full paper</a></div></article>`).join('');
+$('paperGrid').innerHTML=papers.map(w=>`<article class="paper${w.feat?' feat':''}" style="--c:${T[w.t].c}"><span class="venue">${esc(w.lab||((/Preprint/.test(w.d)?'Preprint · ':'Peer-reviewed · ')+(w.m?w.m+' ':'')+w.y))}</span><h3>${esc(w.title)}</h3><p>${esc(w.sum)}</p>${w.p==='ai-zero-trust-poly-cloud'?'<p style="font-size:13px">Also covers the <a href="https://doi.org/10.22541/au.177368961.18745050/v1">2026 preprint version</a> and the 2025 preprint, <a href="https://doi.org/10.22541/au.175494281.12204817/v1">Adaptive Access Enforcement in Poly-Cloud Ecosystems</a>.</p>':''}<div class="row">${w.p?`<a class="btn sm primary" href="${deck(w)}">View presentation</a>`:'<span class="note" style="margin:0;align-self:center">Presentation coming once the paper is out</span>'}${w.u?`<a class="btn sm" href="${esc(w.u)}">${esc(w.full||'Full paper')}</a>`:''}</div></article>`).join('');
 $('qs').innerHTML=Q.map(q=>`<article class="q" style="--c:${T[q.t].c}"><small>${T[q.t].name}</small><b>${esc(q.q)}</b><div class="row"><a href="${LI}">Request an invite →</a><a class="rel" href="${esc(q.r?'decks/'+q.r+'.html':q.ru)}">Background: ${esc(q.rt)}</a></div></article>`).join('');
 $('legend').innerHTML=Object.values(T).map(t=>`<span><i style="background:${t.c}"></i>${t.name}</span>`).join('')+'<span>Filled stop = paper, ring = article</span>';
 $('kinds').innerHTML=['All','Paper','Article'].map(k=>`<button data-k="${k}" aria-pressed="${k===st.kind}">${k==='All'?'Everything':k+'s'}</button>`).join('');
@@ -318,7 +323,7 @@ $('topicChips').innerHTML=`<button data-t="all" aria-pressed="true">All themes</
 
 function render(){
   const rows=W0.filter(w=>(st.kind==='All'||w.k===st.kind)&&(st.topic==='all'||w.t===st.topic));
-  $('list').innerHTML=rows.length?rows.map(w=>`<article class="item"><div class="when"><i style="border-color:${T[w.t].c};background:${w.k==='Paper'?T[w.t].c:'transparent'}"></i>${esc(w.m)} ${w.y}</div><div><h3>${w.u?`<a href="${esc(w.u)}">${esc(w.title)}</a>`:esc(w.title)}${w.p?`<a class="slides" href="${deck(w)}">Slides</a>`:''}</h3><p>${esc(w.d)}</p><div class="tags"><span>${T[w.t].name}</span>${w.s?'<span>· Sample</span>':''}</div></div><span class="kind">${esc(w.k)}</span></article>`).join(''):'<div class="empty">Nothing here yet for this filter.</div>';
+  $('list').innerHTML=rows.length?rows.map(w=>`<article class="item"><div class="when"><i style="border-color:${T[w.t].c};background:${w.k==='Paper'?T[w.t].c:'transparent'}"></i>${w.m?esc(w.m)+' ':''}${w.y}</div><div><h3>${w.u?`<a href="${esc(w.u)}">${esc(w.title)}</a>`:esc(w.title)}${w.p?`<a class="slides" href="${deck(w)}">Slides</a>`:''}</h3><p>${esc(w.d)}</p><div class="tags"><span>${T[w.t].name}</span>${w.s?'<span>· Sample</span>':''}</div></div><span class="kind">${esc(w.k)}</span></article>`).join(''):'<div class="empty">Nothing here yet for this filter.</div>';
   document.querySelectorAll('#kinds button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===st.kind));
   document.querySelectorAll('#topicChips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===st.topic));
 }
